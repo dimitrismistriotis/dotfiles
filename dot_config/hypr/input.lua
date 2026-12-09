@@ -7,31 +7,22 @@
 
 hl.config({
   input = {
-    -- UK layout plus Greek. The Alt + Shift toggle lives in hypr/bindings.lua,
-    -- not here -- see the long comment on kb_options below.
+    -- UK only here. Greek lives in Fcitx 5 (~/.config/fcitx5/profile, as
+    -- keyboard-gr). Alt + Shift is a Hyprland bind in hypr/bindings.lua that
+    -- tells Fcitx to switch.
     --
-    -- Order matters: Hyprland resolves keybindings against the FIRST entry in
-    -- kb_layout, not the active layout. Greek is non-Latin, so leading with it
-    -- would break every SUPER + <letter> binding. Keep "gb" first.
-    kb_layout = "gb,gr",
+    -- Since Omarchy 4.6 Fcitx sits between the keyboard and Hyprland: its
+    -- virtual keyboard is Hyprland's main keyboard, and it sets the keymap
+    -- itself. The old setup (kb_layout = "gb,gr" + release binds running
+    -- `hyprctl switchxkblayout`) needed several presses because the Alt/Shift
+    -- releases went through Fcitx's grab and the bind often never saw them.
+    --
+    -- Hyprland still resolves keybindings against "gb", so SUPER + <letter>
+    -- keeps working while typing Greek.
+    kb_layout = "gb",
 
     -- compose:caps                -> Caps Lock acts as the compose key (Omarchy default)
     -- shift:both_capslock_cancel  -> both Shifts together = Caps Lock (Omarchy default)
-    --
-    -- grp:alt_shift_toggle is deliberately NOT here. It and
-    -- shift:both_capslock_cancel both redefine <LFSH>/<RTSH>, and the shift
-    -- option wins in the compiled keymap:
-    --
-    --   key <LFSH> { type= "ALPHABETIC", symbols[1]= [ Shift_L, Caps_Lock ] };
-    --
-    -- so the Shift half of the toggle is gone. Only <LALT> keeps its
-    -- ISO_Next_Group, which means the switch fires on Shift-then-Alt and does
-    -- nothing on Alt-then-Shift -- which is how most people press it. It also
-    -- switches only the one device that saw the keypress, so a keyboard that
-    -- presents several endpoints (Keychron V3 Max) ends up half-Greek.
-    --
-    -- Verify with:
-    --   xkbcli compile-keymap --layout gb,gr --options "<the string above>"
     kb_options = "compose:caps,shift:both_capslock_cancel",
   },
 })

@@ -49,35 +49,39 @@ o.bind("SUPER + SHIFT + M", "Music", { launch = "lollypop", focus = "lollypop" }
 -- Installed by `yay -S hyprwhspr` (see arch_additional in the Makefile).
 o.bind("SUPER + ALT + D", "Speech-to-text", "/usr/lib/hyprwhspr/config/hyprland/hyprwhspr-tray.sh record")
 
--- Alt + Shift cycles the keyboard layout (gb <-> gr, set in hypr/input.lua).
+-- Alt + Shift toggles gb <-> gr. Both layouts live in Fcitx 5
+-- (~/.config/fcitx5/profile); Hyprland only knows "gb" (see hypr/input.lua).
 --
--- Done here rather than with xkb's grp:alt_shift_toggle, which is unusable
--- alongside shift:both_capslock_cancel -- see the comment in hypr/input.lua.
+-- Since Omarchy 4.6 every key goes through Fcitx's input-method grab, so the
+-- old `release = true` binds running `hyprctl switchxkblayout` fired only now
+-- and then, and a Fcitx hotkey only works when a text field has focus.
+-- Hyprland checks binds before handing keys to Fcitx, so these fire on the
+-- PRESS of the second key and tell Fcitx to switch.
 --
--- `release = true` fires on the key-up, and the modmask demands that BOTH Alt
--- and Shift still be held at that moment. So whichever of the two is let go
--- first triggers the switch, the second one no longer matches, and the pair
--- toggles exactly once in either press order.
---
--- Keycodes, not keysyms: shift:both_capslock_cancel makes <LFSH> resolve to
--- Caps_Lock at level 2, so by the time Shift is released with Shift held its
--- keysym is no longer Shift_L and a "ALT + SHIFT + Shift_L" bind never fires.
---   code:50 = Left Shift, code:62 = Right Shift, code:64 = Left Alt.
--- Right Alt is left out on purpose -- it is ISO_Level3_Shift (AltGr) and is
--- needed for composing.
---
--- "all" rather than "current": the Keychron V3 Max registers as several
--- keyboard devices and each keeps its own layout index, so switching only the
--- active one leaves the rest behind.
-local switch_layout = "hyprctl switchxkblayout all next"
+-- Keycodes: 50 = Left Shift, 62 = Right Shift, 64 = Left Alt (Right Alt is
+-- AltGr, left alone). Each key is bound with and without its own modifier in
+-- the mask, since whether the key being pressed already counts is not
+-- guaranteed; only one of each pair can match a given press.
+local switch_layout = table.concat({
+  -- One press can reach Hyprland twice (the physical key, then Fcitx's
+  -- virtual keyboard replaying it), which flipped to Greek and straight back.
+  -- Ignore a second trigger within 300 ms.
+  'f="$XDG_RUNTIME_DIR/hypr-layout-switch"; now=$(date +%s%3N);',
+  '[ $(( now - $(cat "$f" 2>/dev/null || echo 0) )) -lt 300 ] && exit 0; echo "$now" > "$f";',
+  '[ "$(fcitx5-remote -n)" = keyboard-gr ] && fcitx5-remote -s keyboard-gb || fcitx5-remote -s keyboard-gr',
+}, " ")
 
-o.bind("ALT + SHIFT + code:50", "Switch keyboard layout", switch_layout, { release = true })
-o.bind("ALT + SHIFT + code:62", "Switch keyboard layout", switch_layout, { release = true })
-o.bind("ALT + SHIFT + code:64", "Switch keyboard layout", switch_layout, { release = true })
+for _, keys in ipairs({
+  "ALT + code:50", "ALT + SHIFT + code:50",
+  "ALT + code:62", "ALT + SHIFT + code:62",
+  "SHIFT + code:64", "ALT + SHIFT + code:64",
+}) do
+  o.bind(keys, "Switch keyboard layout", switch_layout)
+end
 
 -- Dictation keys from before Alt + Space and Right Alt became the defaults.
 -- Remove these lines to give the keys back to applications.
 if o.dictation_installed and o.dictation_installed() then
-  o.bind("SUPER + CTRL + X", "Toggle dictation", "omarchy-dictation toggle")
+  o.rebind("SUPER + CTRL + X", "Toggle dictation", "omarchy-dictation toggle")
   o.bind_hold("F9", "Start dictation (push-to-talk)", "omarchy-dictation start", "Stop dictation (push-to-talk)", "omarchy-dictation stop")
 end
