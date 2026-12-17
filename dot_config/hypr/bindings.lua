@@ -54,10 +54,15 @@ o.bind("SUPER + ALT + D", "Speech-to-text", "/usr/lib/hyprwhspr/config/hyprland/
 -- Done here rather than with xkb's grp:alt_shift_toggle, which is unusable
 -- alongside shift:both_capslock_cancel -- see the comment in hypr/input.lua.
 --
--- `release = true` fires on the key-up, and the modmask demands that BOTH Alt
--- and Shift still be held at that moment. So whichever of the two is let go
--- first triggers the switch, the second one no longer matches, and the pair
--- toggles exactly once in either press order.
+-- Fires on the key-DOWN of whichever of the two is pressed second. This used to
+-- be a `release = true` bind, but since Hyprland 0.57 a release bind only fires
+-- if its press matched too, and a quick tap never matched -- the switch needed
+-- Shift held past repeat_delay (250ms) to register. (2026-12-07)
+--
+-- Whether the pressed modifier counts in its own modmask is not something to
+-- rely on, so both forms are bound; only one can match a given keypress, and
+-- the first key of the pair matches neither, so it toggles exactly once.
+-- Tradeoff: Alt + Shift + <key> chords in apps also flip the layout.
 --
 -- Keycodes, not keysyms: shift:both_capslock_cancel makes <LFSH> resolve to
 -- Caps_Lock at level 2, so by the time Shift is released with Shift held its
@@ -71,13 +76,18 @@ o.bind("SUPER + ALT + D", "Speech-to-text", "/usr/lib/hyprwhspr/config/hyprland/
 -- active one leaves the rest behind.
 local switch_layout = "hyprctl switchxkblayout all next"
 
-o.bind("ALT + SHIFT + code:50", "Switch keyboard layout", switch_layout, { release = true })
-o.bind("ALT + SHIFT + code:62", "Switch keyboard layout", switch_layout, { release = true })
-o.bind("ALT + SHIFT + code:64", "Switch keyboard layout", switch_layout, { release = true })
+-- Shift pressed while Alt is held.
+o.bind("ALT + code:50", "Switch keyboard layout", switch_layout)
+o.bind("ALT + code:62", "Switch keyboard layout", switch_layout)
+o.bind("ALT + SHIFT + code:50", "Switch keyboard layout", switch_layout)
+o.bind("ALT + SHIFT + code:62", "Switch keyboard layout", switch_layout)
+-- Alt pressed while Shift is held.
+o.bind("SHIFT + code:64", "Switch keyboard layout", switch_layout)
+o.bind("ALT + SHIFT + code:64", "Switch keyboard layout", switch_layout)
 
 -- Dictation keys from before Alt + Space and Right Alt became the defaults.
 -- Remove these lines to give the keys back to applications.
 if o.dictation_installed and o.dictation_installed() then
-  o.bind("SUPER + CTRL + X", "Toggle dictation", "omarchy-dictation toggle")
+  o.rebind("SUPER + CTRL + X", "Toggle dictation", "omarchy-dictation toggle")
   o.bind_hold("F9", "Start dictation (push-to-talk)", "omarchy-dictation start", "Stop dictation (push-to-talk)", "omarchy-dictation stop")
 end
