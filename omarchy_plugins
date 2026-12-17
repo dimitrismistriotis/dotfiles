@@ -47,3 +47,8 @@ omarchy plugin add https://github.com/egoist/omarchy-memory-usage.git --enable
 # https://plugins.omarchy.org/plugin.html?id=lobo.islands
 #
 omarchy plugin add https://github.com/DanielLob-o/Islands.git --enable
+
+# Post-it drawer on the bar for quick notes, appended to a Markdown file you open in Omawrite
+# (`plugin add` has no --section option, so place it with `bar move` afterwards)
+omarchy plugin add https://github.com/afrancoguevara/omarchy-postit.git --enable
+omarchy bar move afrancoguevara.postit --section center
