@@ -23,6 +23,7 @@ nerdfonts
 omakumb
 omarchy
 Omarchy
+Omawrite
 pacman
 softwrap
 tabstospaces
