@@ -62,6 +62,7 @@ o.bind("SUPER + ALT + D", "Speech-to-text", "/usr/lib/hyprwhspr/config/hyprland/
 -- AltGr, left alone). Each key is bound with and without its own modifier in
 -- the mask, since whether the key being pressed already counts is not
 -- guaranteed; only one of each pair can match a given press.
+-- Tradeoff: Alt + Shift + <key> chords in apps also flip the layout.
 local switch_layout = table.concat({
   -- One press can reach Hyprland twice (the physical key, then Fcitx's
   -- virtual keyboard replaying it), which flipped to Greek and straight back.
