@@ -215,14 +215,14 @@ omarchy_extra_themes: ## Install extra Omarchy themes
 	# A dark theme for Omarchy built on the Forest Night — Ethereal:
 	omarchy theme install https://github.com/ForrestKnight/omarchy-forest-night-theme.git
 	omarchy-theme-install https://github.com/Hydradevx/omarchy-azure-glow-theme
-	omarchy-theme-install https://github.com/HANCORE-linux/omarchy-shadesofjade-theme
 	omarchy-theme-install https://github.com/HANCORE-linux/omarchy-turbonite-theme
 	# Black Sand: A cold, near-monochrome Omarchy theme drawn from a black volcanic beach under an overcast sky. https://github.com/pkovzz/omarchy-black-sand-theme
 	omarchy theme install https://github.com/pkovzz/omarchy-black-sand-theme.git
 	omarchy-theme-install https://github.com/vyrx-dev/omarchy-aamis-theme.git
 	omarchy-theme-install https://github.com/HANCORE-linux/omarchy-blackturq-theme.git
 	omarchy-theme-install https://github.com/signaldirective/rebel-rebel
-
+	# Biscuit de Mar Dark: Biscuit de Mar Dark is an official Biscuit variant, adapted for Omarchy directly from its published Base16 palette
+	omarchy theme install https://github.com/OldJobobo/omarchy-biscuit-de-mar-dark-theme
 
 .PHONY omarchy_personal_preferences:
 omarchy_personal_preferences: ## Configure Omarchy personal preferences
