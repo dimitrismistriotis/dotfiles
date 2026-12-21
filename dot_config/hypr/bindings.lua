@@ -29,7 +29,8 @@ o.bind("SUPER + SHIFT + W", "Typora", { launch = "typora --enable-wayland-ime" }
 
 -- Telegram in place of Signal.
 hl.unbind("SUPER + SHIFT + G")
-o.bind("SUPER + SHIFT + G", "Telegram", { launch = "Telegram" })
+-- QT_IM_MODULE=wayland: Fcitx's DBus Qt module never got the Greek layout.
+o.bind("SUPER + SHIFT + G", "Telegram", { launch = "env QT_IM_MODULE=wayland Telegram" })
 
 -- Chromium in place of the HEY calendar web app.
 hl.unbind("SUPER + SHIFT + C")
