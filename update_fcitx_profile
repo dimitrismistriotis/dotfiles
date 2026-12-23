@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Install the Fcitx 5 profile (UK + Greek) from the dotfiles.
+#
+# Copied, not linked like the other configs: Fcitx rewrites its profile and
+# would replace the symlink. It can also write the profile when it exits, so it
+# has to be stopped before the file changes.
+#
+# Usage: ./update_fcitx_profile
+
+set -euo pipefail
+
+SOURCE_PATH="$(dirname "$(readlink -f "$0")")/dot_config/fcitx5/profile"
+DEST_PATH="${XDG_CONFIG_HOME:-$HOME/.config}/fcitx5/profile"
+SERVICE="omarchy-fcitx5.service"
+
+if [ ! -f "$SOURCE_PATH" ]; then
+    echo "Missing $SOURCE_PATH" >&2
+    exit 1
+fi
+
+echo "Fcitx 5 Profile"
+mkdir -p "$(dirname "$DEST_PATH")"
+
+# Bring Fcitx back even if the copy fails.
+trap 'systemctl --user start "$SERVICE"' EXIT
+systemctl --user stop "$SERVICE"
+
+if [ -f "$DEST_PATH" ] && ! cmp -s "$SOURCE_PATH" "$DEST_PATH"; then
+    cp "$DEST_PATH" "$DEST_PATH.bak"
+    echo "Previous profile saved to $DEST_PATH.bak"
+fi
+
+install -m 600 "$SOURCE_PATH" "$DEST_PATH"

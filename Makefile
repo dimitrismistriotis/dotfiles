@@ -242,6 +242,11 @@ omarchy_keyboard_layout: ## Link Hyprland input config (UK + Greek; the Alt+Shif
 	@hyprctl getoption input:kb_options 2>/dev/null | head -1
 
 
+.PHONY omarchy_fcitx_profile:
+omarchy_fcitx_profile: ## Install Fcitx 5 profile (UK + Greek layouts that Alt+Shift switches between)
+	@$(CURDIR)/update_fcitx_profile
+
+
 .PHONY omarchy_personal_bindings:
 omarchy_personal_bindings: ## Configure Omarchy Personal Key Bindings
 	@$(CURDIR)/link_config.sh "Omarchy Personal Key Bindings" "$(CURDIR)/dot_config/hypr/bindings.lua" "~/.config/hypr/bindings.lua"
@@ -263,6 +268,7 @@ omarchy_all: arch_additional \
 	link_umsm_default \
 	omarchy_default_apps \
 	omarchy_keyboard_layout \
+	omarchy_fcitx_profile \
 	omarchy_extra_themes \
 	omarchy_personal_bindings \
 	omarchy_screenshot_colours \
