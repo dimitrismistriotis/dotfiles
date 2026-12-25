@@ -20,3 +20,8 @@ omarchy-theme-install https://github.com/signaldirective/rebel-rebel
 
 # Biscuit de Mar Dark: Biscuit de Mar Dark is an official Biscuit variant, adapted for Omarchy directly from its published Base16 palette
 omarchy theme install https://github.com/OldJobobo/omarchy-biscuit-de-mar-dark-theme
+
+# Crimson Gold Theme
+# https://github.com/knappkevin/omarchy-crimson-gold-theme``
+omarchy theme install https://github.com/knappkevin/omarchy-crimson-gold-theme
+
